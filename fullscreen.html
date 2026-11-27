@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b3a">
+  <title>Mode Layar Penuh — Seminar PKL</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #061329; }
+    .presentation { display: block; width: 100%; height: 100%; border: 0; }
+    .fullscreen-toggle {
+      position: fixed;
+      z-index: 5;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ffffff55;
+      border-radius: 12px;
+      background: #071b3acc;
+      color: #fff;
+      font: 700 22px/1 Arial, sans-serif;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .fullscreen-toggle:hover { background: #2764e7; }
+    .fullscreen-toggle:focus-visible { outline: 3px solid #73d9ed; outline-offset: 3px; }
+    .fullscreen-toggle[hidden] { display: none; }
+    :fullscreen .fullscreen-toggle { top: 12px; right: 12px; }
+  </style>
+</head>
+<body>
+  <iframe class="presentation" src="index.html" title="Presentasi Seminar PKL"></iframe>
+  <button class="fullscreen-toggle" id="fullscreenToggle" type="button" aria-label="Masuk mode layar penuh" title="Masuk mode layar penuh">⛶</button>
+  <script>
+    (() => {
+      const button = document.getElementById('fullscreenToggle');
+      const supported = Boolean(document.documentElement.requestFullscreen);
+      if (!supported) {
+        button.hidden = true;
+        return;
+      }
+
+      const syncButton = () => {
+        const isFullscreen = Boolean(document.fullscreenElement);
+        button.setAttribute('aria-label', isFullscreen ? 'Keluar dari mode layar penuh' : 'Masuk mode layar penuh');
+        button.title = isFullscreen ? 'Keluar dari mode layar penuh (Esc)' : 'Masuk mode layar penuh';
+        button.textContent = isFullscreen ? '×' : '⛶';
+      };
+
+      button.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+          } else {
+            await document.documentElement.requestFullscreen();
+          }
+        } catch (error) {
+          button.title = 'Browser tidak dapat membuka mode layar penuh';
+        }
+      });
+
+      document.addEventListener('fullscreenchange', syncButton);
+      syncButton();
+    })();
+  </script>
+</body>
+</html>
